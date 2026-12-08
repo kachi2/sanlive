@@ -20,6 +20,14 @@ use Vinkla\Hashids\Facades\Hashids;
 Route::get('/',  [HomeController::class, '__invoke'])->name('users.index');
 Route::get('/dashboard',  [HomeController::class, '__invoke'])->name('index');
 
+// 301 redirects for renamed product slugs (old => new) — must stay above /products/{slug}
+$renamedProducts = [
+    'vaxigrip-tetra-vaccine' => 'influenza-vaccine',
+];
+foreach ($renamedProducts as $old => $new) {
+    Route::permanentRedirect("/products/{$old}", "/products/{$new}");
+}
+
 Route::get('/products/{hashid}/{slug}', [ProductDetailsController::class, 'redirectOldUrl']);
 Route::get('/products/{slug}', [ProductDetailsController::class, 'Show'])->name('users.products');
 
